@@ -141,3 +141,30 @@ mpi
 
 We can extend this concept similar to how OpenHPC manages its components see https://github.com/openhpc/ohpc/tree/obs/OpenHPC_1.3.6_Factory/components
 
+
+## Managing a large collection of Tests
+
+There are some questions we need to think about apart from categorizing test
+
+- How many total test do we support? 
+- Should we leverage test from other vendors, hpc sites. What about incorporating test with existing license
+- Should we accept a test for an unpopular software that is not be a popular. 
+- Define a policy to archive test 
+- Have a mechanism to allow community voting on test or some metric to determine which sites have run the particular test.
+- Define a list of maintainers per test
+
+Q1: How many total test do we support?
+
+A1: This could be a threshold defined in the framework ``BUILDTEST_TEST_LIMIT=1000`` let's say and total test library must be within this limit. We want a sustainable set of test that are useful.
+
+Q2: Should we leverage test from other vendors, third party, hpc sites. What about incorporating test with existing license
+
+A2: To be on safe side we should try to develop our own test and not rely on other maintainers unless we know what the test is doing
+
+Q3: Should we accept a test for an unpopular software that is not be a popular. 
+
+A3: This needs to be determined by project maintainers
+
+
+
+
