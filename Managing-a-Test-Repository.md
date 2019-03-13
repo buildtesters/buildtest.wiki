@@ -146,24 +146,87 @@ We can extend this concept similar to how OpenHPC manages its components see htt
 
 There are some questions we need to think about apart from categorizing test
 
-- How many total test do we support? 
-- Should we leverage test from other vendors, hpc sites. What about incorporating test with existing license
-- Should we accept a test for an unpopular software that is not be a popular. 
-- Define a policy to archive test 
-- Have a mechanism to allow community voting on test or some metric to determine which sites have run the particular test.
-- Define a list of maintainers per test
+ 
+**Add list of maintainers per test**
 
-Q1: How many total test do we support?
+This can be done relatively easy. As part of YAML configuration add the following field
 
-A1: This could be a threshold defined in the framework ``BUILDTEST_TEST_LIMIT=1000`` let's say and total test library must be within this limit. We want a sustainable set of test that are useful.
+```
+maintainers:
+ - Shahzeb Siddiqui <shahzebmsiddiqui@gmail.com>
+ - John Doe <john.doe@example.com>
+```
 
-Q2: Should we leverage test from other vendors, third party, hpc sites. What about incorporating test with existing license
+User email address can change one option could be to tie email associated with their github profile to ensure git commits
+match the ``user.email`` field in git configuration
 
-A2: To be on safe side we should try to develop our own test and not rely on other maintainers unless we know what the test is doing
+**How many total test do we support?**
 
-Q3: Should we accept a test for an unpopular software that is not be a popular. 
+_This could be a threshold defined in the framework ``BUILDTEST_TEST_LIMIT=1000`` let's say and total test library must be within this limit. We want a sustainable set of test that are useful._
 
-A3: This needs to be determined by project maintainers
+The project maintainer would need to define this limit during each release depending on volume of test and make decision on what test to drop.
+
+**Should we leverage test from other vendors, third party, hpc sites? If so what about incorporating test with existing license?**
+
+_To be on safe side we should try to develop our own test and not rely on other maintainers unless we know what the test is doing_
+
+**Should we accept a test for an unpopular software or rarely used in HPC sites?**
+
+_This needs to be determined by project maintainers. _
+
+
+**Define a policy to archive test?**
+**Have a mechanism to allow community voting on test or some metric to determine which sites have run the particular test
+
+## Archive Testing
+
+_At some point we need to archive test that as demand changes. If we categorize by application then we can use the same format with a directory ``__archive__``_
+
+```
+(siddis14-TgVBs13r) apps[master ?+] $ tree __archive__
+__archive__
+├── a
+├── b
+├── c
+├── d
+├── e
+├── f
+├── g
+├── h
+├── i
+├── j
+├── k
+├── l
+├── m
+├── n
+├── o
+├── p
+├── q
+├── r
+├── s
+├── t
+├── u
+├── v
+├── w
+├── x
+├── y
+└── z
+
+26 directories, 0 files
+
+```
+
+In this scheme ``__archive__`` will reside in the same directory level as all the alphabets
+
+
+```
+(siddis14-TgVBs13r) buildtest[master ?+] $ ls apps/
+a  __archive__  b  c  d  e  f  g  h  i  j  k  l  m  n  o  p  q  r  s  t  u  v  w  x  y  z
+```
+
+Archiving test can be done during every release which would be a decision made by the project maintainers. Test archival 
+which will be discussed later
+
 
 
 
