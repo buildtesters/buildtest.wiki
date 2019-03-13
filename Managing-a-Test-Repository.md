@@ -67,6 +67,18 @@ Cons:
 In this method we will categorize test into different components based on the test use case. As a general rule we will
 start off by covering compilers, openmp, mpi and gpu.
 
+The directory format can look as follows
+
+The root of ``component`` tree would look like this 
+
+```
+(siddis14-TgVBs13r) buildtest[master ?+] $ tree -L 1 components/
+components/
+├── compilers
+├── gpu
+└── mpi
+```
+
 Any serial test using compilers such as ``gnu``, ``intel``, ``pgi``, ``clang``, etc... can go under ``compilers/apps`` directory
 
 ```
@@ -126,15 +138,6 @@ mpi
     └── ring-test
 ```
 
-The root of ``component`` tree would look like this 
-
-```
-(siddis14-TgVBs13r) buildtest[master ?+] $ tree -L 1 components/
-components/
-├── compilers
-├── gpu
-└── mpi
-```
 
 We can extend this concept similar to how OpenHPC manages its components see https://github.com/openhpc/ohpc/tree/obs/OpenHPC_1.3.6_Factory/components
 
