@@ -172,15 +172,12 @@ _To be on safe side we should try to develop our own test and not rely on other 
 
 **Should we accept a test for an unpopular software or rarely used in HPC sites?**
 
-_This needs to be determined by project maintainers. _
+_This needs to be determined by project maintainers._
 
-
-**Define a policy to archive test?**
-**Have a mechanism to allow community voting on test or some metric to determine which sites have run the particular test
 
 ## Archive Testing
 
-_At some point we need to archive test that as demand changes. If we categorize by application then we can use the same format with a directory ``__archive__``_
+At some point we need to archive test that as demand changes. If we categorize by application then we can use the same format with a directory ``__archive__``
 
 ```
 (siddis14-TgVBs13r) apps[master ?+] $ tree __archive__
@@ -225,7 +222,45 @@ a  __archive__  b  c  d  e  f  g  h  i  j  k  l  m  n  o  p  q  r  s  t  u  v  w
 ```
 
 Archiving test can be done during every release which would be a decision made by the project maintainers. Test archival 
-which will be discussed later
+which will be discussed later. 
+
+Voting on Test
+----------------
+
+The framework should provide means for users to vote on test through the framework. 
+
+1. Like/Dislike 
+2. Test Satisfaction Score (0-100)
+
+## Like/Dislike Scoring
+
+Like and Dislike is a pretty simple scoring mechanism where +1 is awarded for Like and -1 for Dislike. The framework 
+can codify this in yaml configuration or maintain a database with scores for each test.
+
+The command line interface could be something like
+
+``buildtest vote --id=<test> --choice=like``  or ``buildtest vote --id=<test> --choice=dislike``. The framework
+will record the entry based on the git configuration ``user.email``. buildtest will need to verify the email
+is valid otherwise vote will not be accepted. User can change the vote from ``like`` to ``dislike`` but rerunning
+same command to like or dislike should not be allowed.
+
+## Test Satisfaction Score
+
+In this method a user is requested to score the test from ``0-100`` and average or median can be take from all 
+results to determine test satisfaction score.
+
+The command line usage could be
+
+`` buildtest vote --id=<test> --score=67.2``
+
+The project maintainer may want to sort the satisfaction score or put a minimal threshold such as 60% for 
+making it to core test library. Similarly any test that falls below threshold can be moved to archival if it was
+present in core test library.
+
+User can vote on all test in a core or archive and project maintainer will need to decide which method works best.
+
+
+
 
 
 
