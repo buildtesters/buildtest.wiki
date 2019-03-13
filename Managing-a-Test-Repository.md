@@ -126,5 +126,15 @@ mpi
     └── ring-test
 ```
 
+The root of ``component`` tree would look like this 
+
+```
+(siddis14-TgVBs13r) buildtest[master ?+] $ tree -L 1 components/
+components/
+├── compilers
+├── gpu
+└── mpi
+```
+
 We can extend this concept similar to how OpenHPC manages its components see https://github.com/openhpc/ohpc/tree/obs/OpenHPC_1.3.6_Factory/components
 
