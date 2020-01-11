@@ -1,0 +1,21 @@
+Things to do
+
+1. Set/Unset environment variables
+
+2. Set variables in shell script
+
+3. Allow variables to be substituted in actual commands so a test can be like this
+
+```
+exec="hello"
+echo "running test $exec"
+$exec
+```
+
+4. Provide way to specify shell command in YAML file
+```
+cmd:
+  - ./configure
+  - make
+  - make install
+```
