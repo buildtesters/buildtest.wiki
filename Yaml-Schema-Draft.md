@@ -1,0 +1,52 @@
+Examples 
+
+
+ 
+```
+# module load example with one version
+hello_ex1:
+  type: singlesource
+  description: "C hello world example1"
+  compiler: gnu
+  source: hello.c
+  scheduler: local
+  moduleload:
+    key:
+      name: GCC
+      version: ["6.4.0"]
+  cflags:
+    - "-O1"
+
+# single test with all version
+hello_ex2:
+  type: singlesource
+  description: "C hello world example2"
+  compiler: gnu
+  source: hello.c
+  scheduler: local
+  moduleload:
+    key:
+      name: GCC
+      version: ["*"]
+  cflags:
+    - "-O1"
+```
+
+Example2.py 
+
+```
+# module restore example for C
+hello_ex1:
+  type: singlesource
+  description: "C++ hello world example"
+  compiler: gnu
+  source: hello.cpp
+  scheduler: local
+  # module collection to restore
+  moduleload:
+    collection:
+      name:
+       - GCC
+  cxxflags:
+    - "-O2"
+```
