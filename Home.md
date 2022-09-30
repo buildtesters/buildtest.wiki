@@ -7,3 +7,4 @@ We will be hosting biweekly meetings to discuss any agenda items ongoing [issues
 ## Meeting Notes
 
 -  [09-16-2022](https://github.com/buildtesters/buildtest/wiki/Meeting:-09-16-2022)
+-  [09-30-2022](https://github.com/buildtesters/buildtest/wiki/Meeting:-09-30-2022)
